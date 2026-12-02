@@ -1,6 +1,6 @@
-# Tesla-autopilot-object-detection
-Tesla Autopilot Clone using YOLO for road object detection with the KITTI dataset.
 # 🚗 Tesla Autopilot Clone – Object Detection
+
+Tesla Autopilot Clone using YOLO for road object detection with the KITTI dataset.
 
 ## 📌 Project Overview
 
@@ -30,6 +30,7 @@ The system aims to identify objects such as cars, pedestrians, cyclists, trucks,
 - Matplotlib
 - Scikit-learn
 - Pillow (PIL)
+- tqdm
 - Jupyter Notebook
 - Kaggle Notebook
 - KITTI Dataset
@@ -78,13 +79,13 @@ Convert the original KITTI bounding boxes into YOLO format:
 Bounding-box coordinates are normalized relative to image width and height.
 
 ### 5. Dataset Preparation
-Organize the images and labels into the required directory structure and prepare the dataset configuration for YOLO.
+Organize the images and labels into the required directory structure and prepare the dataset configuration (`data.yaml`) for YOLO.
 
 ### 6. Model Training
-Configure the YOLO model and train it using the prepared dataset.
+Configure the YOLO model ([model version, e.g. YOLOv8n]) and train it using the prepared dataset for [number] epochs.
 
 ### 7. Model Evaluation
-Evaluate the trained model using suitable object detection metrics, such as precision, recall, and mean Average Precision (mAP).
+Evaluate the trained model using object detection metrics: precision, recall, and mean Average Precision (mAP).
 
 ### 8. Object Detection and Visualization
 Run inference on test images and display the predicted object classes, bounding boxes, and confidence scores.
@@ -92,24 +93,37 @@ Run inference on test images and display the predicted object classes, bounding 
 ## 📂 Project Structure
 
 ```text
-tesla-autopilot-object-detection/
+Tesla-Autopilot-Object-Detection/
 │
 ├── Tesla_Autopilot_Object_Detection.ipynb
 ├── README.md
+├── requirements.txt
 ├── data.yaml
 ├── images/
 │   ├── train/
 │   └── val/
-└── labels/
-    ├── train/
-    └── val/
+├── labels/
+│   ├── train/
+│   └── val/
+└── results/            # detection screenshots used in this README
 ```
-
-*Note: The directory structure above is an example. Update it to match the actual files in your repository.*
 
 ## 💻 Installation
 
-Install the required libraries:
+1. Clone the repository:
+
+```bash
+git clone https://github.com/isaacrich080-ctrl/Tesla-Autopilot-Object-Detection.git
+cd Tesla-Autopilot-Object-Detection
+```
+
+2. Install the required libraries:
+
+```bash
+pip install -r requirements.txt
+```
+
+Or install them directly:
 
 ```bash
 pip install ultralytics numpy pandas matplotlib scikit-learn tqdm pillow opencv-python
@@ -126,17 +140,27 @@ pip install ultralytics numpy pandas matplotlib scikit-learn tqdm pillow opencv-
 
 ## 📈 Results and Evaluation
 
-The project is designed to demonstrate road-object detection using YOLO.
+| Metric | Value |
+|---|---|
+| Precision | [value] |
+| Recall | [value] |
+| mAP@50 | [value] |
+| mAP@50–95 | [value] |
 
-Evaluation can include:
+- **Precision:** how many predicted objects are correct.
+- **Recall:** how many actual objects are detected.
+- **mAP@50:** detection accuracy at an IoU threshold of 0.50.
+- **mAP@50–95:** performance across multiple IoU thresholds.
 
-- **Precision:** Measures how many predicted objects are correct.
-- **Recall:** Measures how many actual objects are detected.
-- **mAP@50:** Evaluates detection accuracy at an IoU threshold of 0.50.
-- **mAP@50–95:** Evaluates performance across multiple IoU thresholds.
-- **Inference time:** Measures the time required to process an image.
+### Sample Detections
 
-Add your actual training metrics, output screenshots, and observations here after running the model. Do not report unmeasured results.
+Add 2 or 3 screenshots of detected cars and pedestrians here, for example:
+
+```markdown
+![Detection result](results/detection_1.png)
+```
+
+*Replace the `[value]` entries with the metrics from your own training run.*
 
 ## ⚠️ Limitations
 
@@ -162,7 +186,8 @@ It provides practical experience with Python, deep learning, and object detectio
 
 ## 👨‍💻 Author
 
-**Your Name**
+**P Paul Isaac Richard**
 
-GitHub: https://github.com/your-username
+GitHub: https://github.com/isaacrich080-ctrl
 
+LinkedIn: https://www.linkedin.com/in/paul-isaac-richard-49b143281
